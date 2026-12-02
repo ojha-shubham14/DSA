@@ -1,57 +1,54 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-class Bruteforce{
-    public:
+class Better {
+public:
+    bool validSub(vector<vector<char>>& board, int sr, int er, int sc, int ec) {
+        unordered_set<char> st;
+        for(int row = sr; row<=er; row++) {
+            for(int col = sc; col <= ec; col++) {
+                char ch = board[row][col];
+                if(ch == '.') continue;
+                if(st.count(ch)) return false;
+                st.insert(ch);
+            }
+        }
+        return true;
+    }
+    
     bool isValidSudoku(vector<vector<char>>& board) {
-
-        // Check rows
-        for(int i = 0; i < 9; i++) {
-            for(int j = 0; j < 9; j++) {
-                if(board[i][j] == '.') continue;
-
-                for(int k = j + 1; k < 9; k++) {
-                    if(board[i][j] == board[i][k])
-                        return false;
-                }
+        //validate rows
+        for(int row = 0; row<9; row++) {
+            unordered_set<char> st;
+            for(int col = 0; col <9; col++) {
+                char ch = board[row][col];
+                if(ch == '.') continue;
+                if(st.count(ch)) return false;
+                st.insert(ch);
             }
         }
-
-        // Check columns
-        for(int j = 0; j < 9; j++) {
-            for(int i = 0; i < 9; i++) {
-                if(board[i][j] == '.') continue;
-
-                for(int k = i + 1; k < 9; k++) {
-                    if(board[i][j] == board[k][j])
-                        return false;
-                }
+        
+        //validate columns
+        for(int col = 0; col<9; col++) {
+            unordered_set<char> st;
+            for(int row = 0; row <9; row++) {
+                char ch = board[row][col];
+                if(ch == '.') continue;
+                if(st.count(ch)) return false;
+                st.insert(ch);
             }
         }
-
-        // Check 3x3 boxes
-        for(int r = 0; r < 9; r += 3) {
-            for(int c = 0; c < 9; c += 3) {
-
-                for(int i = r; i < r + 3; i++) {
-                    for(int j = c; j < c + 3; j++) {
-
-                        if(board[i][j] == '.') continue;
-
-                        for(int x = i; x < r + 3; x++) {
-                            for(int y = c; y < c + 3; y++) {
-
-                                if(x == i && y <= j) continue;
-
-                                if(board[i][j] == board[x][y])
-                                    return false;
-                            }
-                        }
-                    }
-                }
+        
+		//validate ech 3*3 box
+        for(int sr = 0; sr < 9; sr+=3) {        //sr+=3 is to just to jump to the next BOX 
+            int er = sr+2;
+            for(int sc = 0; sc < 9; sc+=3) {        //sc+=3 to jump to the starting index of next box
+                int ec = sc+2;
+                if(!validSub(board, sr, er, sc, ec))
+                    return false;
             }
         }
-
+        
         return true;
     }
 };
