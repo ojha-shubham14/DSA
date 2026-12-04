@@ -1,7 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-class Solution {
+class Good {
 public:
     bool isValidSudoku(vector<vector<char>>& board) {
 
@@ -38,7 +38,7 @@ public:
 
 
 
-class Solution {
+class Better {
 public:
     bool validSub(vector<vector<char>>& board, int sr, int er, int sc, int ec) {
         unordered_set<char> st;
@@ -86,6 +86,56 @@ public:
             }
         }
         
+        return true;
+    }
+};
+
+
+class Optimal{
+public:
+    bool isValidSudoku(vector<vector<char>>& board)
+    {
+        unordered_set<string> st;
+
+        // Traverse every cell of the Sudoku board
+        for(int i = 0; i < 9; i++)
+        {
+            for(int j = 0; j < 9; j++)
+            {
+                // Skip empty cells
+                if(board[i][j] == '.')
+                    continue;
+
+                // Create a unique string for the current digit's row
+                string row = string(1, board[i][j])
+                           + "_ROW_" + to_string(i);
+
+                // Create a unique string for the current digit's column
+                string col = string(1, board[i][j])
+                           + "_COL_" + to_string(j);
+
+                // Create a unique string for the current digit's 3x3 box
+                string box = string(1, board[i][j])
+                           + "_BOX_" + to_string(i / 3)
+                           + "_" + to_string(j / 3);
+
+                // Check whether the digit already exists
+                // in the same row, column, or 3x3 box
+                if(st.find(row) != st.end() ||
+                   st.find(col) != st.end() ||
+                   st.find(box) != st.end())
+                {
+                    return false;
+                }
+
+                // Store the current digit's row, column, and box
+                st.insert(row);
+                st.insert(col);
+                st.insert(box);
+            }
+        }
+
+        // No duplicates found
         return true;
     }
 };
